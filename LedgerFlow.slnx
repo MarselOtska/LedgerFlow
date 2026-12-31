@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LedgerFlow.Contracts/LedgerFlow.Contracts.csproj" />
+    <Project Path="src/LedgerFlow.Domain/LedgerFlow.Domain.csproj" />
+  </Folder>
+</Solution>
