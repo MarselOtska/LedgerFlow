@@ -32,9 +32,6 @@ public static class AccountKindRules
             AccountKind.SystemFunding => EntryDirection.Debit,
             _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
         };
-
-        /// <summary>Customer accounts can never be overdrawn. The funding account is the origin of simulated money.</summary>
-        public bool AllowsNegativeBalance => kind is AccountKind.SystemFunding;
     }
 }
 

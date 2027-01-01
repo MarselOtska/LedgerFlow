@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../LedgerFlow.Domain/LedgerFlow.Domain.csproj" />
+    <ProjectReference Include="../LedgerFlow.Contracts/LedgerFlow.Contracts.csproj" />
+  </ItemGroup>
+</Project>

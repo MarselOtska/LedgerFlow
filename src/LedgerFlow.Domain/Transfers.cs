@@ -41,6 +41,7 @@ public static class TransferRules
 
     public const string InsufficientFunds = "insufficient_funds";
     public const string AccountFrozen = "account_frozen";
+    public const string SystemAccount = "system_account";
     public const string CurrencyMismatch = "currency_mismatch";
     public const string BalanceLimitExceeded = "balance_limit_exceeded";
     public const string AlreadyReversed = "transfer_already_reversed";
@@ -87,6 +88,12 @@ public static class TransferRules
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(destination);
 
+        if (source.Kind != AccountKind.Customer || destination.Kind != AccountKind.Customer)
+        {
+            // Without this, a transfer out of the funding account would create money.
+            return new Rejection(SystemAccount, "System accounts take part in opening balances only.");
+        }
+
         if (source.Status != AccountStatus.Active || destination.Status != AccountStatus.Active)
         {
             return new Rejection(AccountFrozen, "One of the accounts is frozen.");
@@ -97,12 +104,13 @@ public static class TransferRules
             return new Rejection(CurrencyMismatch, "Both accounts must hold the transfer currency. LedgerFlow does not convert.");
         }
 
-        if (!source.Kind.AllowsNegativeBalance && source.Balance < amount)
+        if (source.Balance < amount)
         {
             return new Rejection(InsufficientFunds, "The source account does not have enough available funds.");
         }
 
-        return long.MaxValue - amount.MinorUnits < Math.Max(destination.PostedCredits, source.PostedDebits)
+        // The source cannot overflow: its new debit total is at most its credit total.
+        return long.MaxValue - amount.MinorUnits < destination.PostedCredits
             ? new Rejection(BalanceLimitExceeded, "The transfer would exceed the largest balance the ledger can represent.")
             : null;
     }
