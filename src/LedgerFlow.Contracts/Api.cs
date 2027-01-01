@@ -107,6 +107,7 @@ public sealed record ReconciliationSummary(
     DateTimeOffset StartedAt,
     DateTimeOffset CompletedAt,
     string Snapshot,
+    DateTimeOffset? AsOf,
     long DiscrepancyCount);
 
 public sealed record ReconciliationResponse(
